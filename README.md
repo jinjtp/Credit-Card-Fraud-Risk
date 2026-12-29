@@ -1,5 +1,8 @@
 # Credit card fraud prediction
 
+A LightGBM + XGBoost ensemble with leakage-safe target encoding, built and evaluated with a strict cross-validation workflow,
+packaged as a Python project with a command-line tool, YAML experiment configs and tests.
+
 Predicts the probability that a transaction is fraud, for
 [Kaggle Playground Series S6E11](https://www.kaggle.com/competitions/playground-series-s6e11).
 
@@ -20,9 +23,6 @@ Predicts the probability that a transaction is fraud, for
 | `tests/` | Run with `pytest`; uses fake data, so no download or GPU is needed |
 | `notebooks/` | The original notebook used during the competition |
  
-A LightGBM + XGBoost ensemble with leakage-safe target encoding, built and evaluated with a strict cross-validation workflow,
-packaged as a Python project with a command-line tool, YAML experiment configs and tests.
-
 | | Score |
 |---|---|
 | Final 5-fold OOF AUC | **0.94917** |
