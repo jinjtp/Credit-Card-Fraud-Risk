@@ -1,0 +1,74 @@
+# Same settings as the notebook. Copy this file to start a new experiment.
+experiment: te            # goes into output file names and the experiment log
+
+seed: 42                  # folds, target encoding, tuning
+n_folds: 5
+seeds: [42, 7, 2024]      # each model is trained once per seed and averaged
+sample_frac: 1.0          # below 1.0 = quick test run, do not submit the result
+use_gpu: true             # CatBoost and XGBoost only
+
+models: [lightgbm, xgboost]     # any of: catboost, lightgbm, xgboost, logreg
+
+feature_groups: [flags, burst, amount, amt_cat, freq, inter, num_as_cat]
+
+target_encoding:
+  enabled: true
+  smooth: 20
+
+# Rows below this value had no fraud in train, so they are ranked last.
+# Set to null to turn the rule off.
+zero_fraud_zone:
+  column: merchant_risk_score
+  below: 12.8
+
+data:
+  dir: null               # null = search /kaggle/input, then ./data
+  orig_file: null         # original dataset; it made the score worse, so it is off
+  orig_rename: {}
+
+output_dir: null          # null = /kaggle/working on Kaggle, else ./outputs
+
+tuning:
+  models: []
+  trials: 30
+  minutes: 60
+  sample: 0.3
+  learning_rate: 0.08
+
+params:
+  catboost:
+    learning_rate: 0.05
+    depth: 4
+    l2_leaf_reg: 13.6224
+    random_strength: 1.0254
+    bagging_temperature: 0.0251
+
+  # earlier: num_leaves 15, min_child_samples 227, subsample 0.5967,
+  #          colsample_bytree 0.5152, reg_lambda 0.6466, reg_alpha 0.0862
+  lightgbm:
+    learning_rate: 0.03
+    subsample_freq: 1
+    num_leaves: 16
+    min_child_samples: 210
+    subsample: 0.8602
+    colsample_bytree: 0.3324
+    reg_lambda: 0.0904
+    reg_alpha: 0.015
+
+  # earlier (depth / min_child_weight / subsample / colsample / lambda / alpha / gamma):
+  #   3 / 3.0186 / 0.7114 / 0.6748 / 0.006  / 0.0097 / 2.7747
+  #   2 / 1.2054 / 0.6226 / 0.4877 / 3.6953 / 0.0027 / 3.3318   (changed depth range)
+  #   2 / 2.0748 / 0.6359 / 0.3381 / 0.4834 / 0.0042 / 3.2006   (changed iterations)
+  xgboost:
+    learning_rate: 0.06
+    max_depth: 1
+    min_child_weight: 3.3963
+    subsample: 0.8294
+    colsample_bytree: 0.3425
+    reg_lambda: 1.7956
+    reg_alpha: 0.001
+    gamma: 2.1047
+
+  logreg:
+    C: 0.1
+    n_bins: 60

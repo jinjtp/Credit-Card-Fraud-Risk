@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "credit-card-fraud"
+version = "0.1.0"
+description = "Credit card fraud prediction for Kaggle Playground Series S6E11 (ROC-AUC)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "pandas",
+    "scikit-learn",
+    "scipy",
+    "pyyaml",
+    "lightgbm",
+    "xgboost>=2.0",
+]
+
+[project.optional-dependencies]
+catboost = ["catboost"]
+tune = ["optuna"]
+dev = ["pytest"]
+
+[project.scripts]
+fraud = "fraud.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
